@@ -159,6 +159,8 @@ public class Game2DSTARTER extends Application {
       private int moveX;
       private int moveY;
       private ImageView aPicView; // a view of the icon ... used to display and move the image
+      private final int BACK_W = 3000;
+      private final int BACK_H = 3046;
 
       public MovableBackground() {
          // Draw the icon for the racer
@@ -171,61 +173,38 @@ public class Game2DSTARTER extends Application {
 
       public void update() {
 
-         int newX = moveX + (int) racer.speedX;
-         int newY = moveY + (int) racer.speedY;
+         double screenW = screenSize.getWidth();
+         double screenH = screenSize.getHeight();
+
+         double halfW = screenW / 2;
+         double halfH = screenH / 2;
+
          boolean movingX = false;
          boolean movingY = false;
 
-         
-
-
-         
-
-         if (moveX >= 1436 || moveX <= 12) {
-
-            if (moveX >= 1436 && newX < moveX && racer.racePosX == 0) {
-               movingX = true;
+         if (Math.abs(racer.racePosX) < 10) {
+            int newX = moveX + (int) racer.speedX;
+            if (newX >= 0 && newX <= BACK_W - screenW) {
                moveX = newX;
-            } else {
-               movingX = false;
-            }
-            if (moveX <= 12 && newX > moveX && racer.racePosX > 0) {
                movingX = true;
-               moveX = newX;
-            } else {
-               movingX = false;
             }
-
          }
 
-         else {
-            moveX = newX;
-            movingX = true;
-            racer.stopRacer();
-
+         if (Math.abs(racer.racePosY) < 10) {
+            int newY = moveY + (int) racer.speedY;
+            if (newY >= 0 && newY <= BACK_H - screenH) {
+               moveY = newY;
+               movingY = true;
+            }
          }
-
-         if (newY < 2180 || newY >= 0 && racer.racePosY == 0) {
-            movingY = true;
-            moveY = newY;
-
-         }
-
-         if (moveY <= 0) {
-            movingY = false;
-
-         }
-         if (moveY >= 2180) {
-            movingY = false;
-
+         
+         if (!movingX) {
+             racer.racePosX += racer.speedX;
+             racer.update();
          }
 
          if (!movingY) {
             racer.racePosY += racer.speedY;
-            racer.update();
-         }
-         if (!movingX) {
-            racer.racePosX += racer.speedX;
             racer.update();
          }
 
@@ -245,9 +224,14 @@ public class Game2DSTARTER extends Application {
       private double speedY = 0;
       private boolean inUse = false;
 
+      private final int Sprite_W = 200;
+      private final int Sprite_H = 200;
+
       public SuperMarioRacer() {
          // Draw the icon for the racer
          aPicView = new ImageView("file:tiger_sprite.png");
+         aPicView.setFitWidth(Sprite_W);
+         aPicView.setFitWidth(Sprite_H);
          this.getChildren().add(aPicView);
       }
 
@@ -258,25 +242,15 @@ public class Game2DSTARTER extends Application {
 
          System.out.println(racePosY);
          
+         double halfW = screenSize.getWidth() / 2;
+         double halfH = screenSize.getHeight() / 2;
 
-
-         if (racePosX >= 704) {
-            racePosX = 704;
-         }
-         if (racePosX <= -704) {
-            racePosX = -704;
-         }
-
-         if (racePosY <= -152) {
-            racePosY = -152;
-         }
-         if (racePosY >= 2800) {
-            racePosY = 2800;
-         }
+         racePosX = Math.max((int)-halfW + Sprite_W / 2, Math.min(racePosX, (int)halfW - Sprite_W / 2));
+         racePosY = Math.max((int)-halfH + Sprite_H / 2, Math.min(racePosY, (int)halfH - Sprite_H / 2));
 
          aPicView.setTranslateX(racePosX);
          aPicView.setTranslateY(racePosY);
-
+        
       } // end update()
 
       public void stopRacer() {
