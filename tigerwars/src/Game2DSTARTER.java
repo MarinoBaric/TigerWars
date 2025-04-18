@@ -1,6 +1,16 @@
+/*
+@ASSESSME.USERID: mj6269
+@ASSESSME.AUTHOR: Mateo Josipovic
+@ASSESSME.DESCRIPTION: 
+@ASSESSME.ANALYZE: YES
+ */
 
+
+import java.awt.Color;
+import static java.lang.Math.random;
 import javafx.application.*;
 import javafx.event.*;
+import javafx.geometry.Bounds;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.*;
 import javafx.scene.image.*;
@@ -9,6 +19,9 @@ import javafx.scene.layout.*;
 import javafx.stage.*;
 import javafx.animation.*;
 import java.util.*;
+import javafx.css.Size;
+import javafx.scene.shape.Circle;
+import javax.swing.plaf.basic.BasicLabelUI;
 
 /**
  * PackmanGEOStarter with JavaFX and Thread
@@ -161,14 +174,28 @@ public class Game2DSTARTER extends Application {
       private ImageView aPicView; // a view of the icon ... used to display and move the image
       private final int BACK_W = 3000;
       private final int BACK_H = 3046;
+      private List<Ball> balls = new ArrayList<>();
+      private Random random = new Random();
+
 
       public MovableBackground() {
          // Draw the icon for the racer
-         aPicView = new ImageView("file:jungle_sprite.png");
+         aPicView = new ImageView(new Image(getClass().getResourceAsStream("jungle_sprite.png")));
+
          aPicView.setFitWidth(3000);
          aPicView.setFitHeight(3046);
 
          this.getChildren().add(aPicView);
+
+         for (int i = 0; i< 20; i++) {
+            addRandomBall();
+         }
+      }
+
+      private void addRandomBall() {
+         Ball b = new Ball (random.nextInt(BACK_W), random.nextInt(BACK_W));
+         balls.add(b);
+         this.getChildren().add(b);
       }
 
       public void update() {
@@ -211,8 +238,31 @@ public class Game2DSTARTER extends Application {
          aPicView.setTranslateX(-moveX);
          aPicView.setTranslateY(-moveY);
 
+         Iterator<Ball> iterator = balls.iterator();
+         while (iterator.hasNext()) {
+            Ball b = iterator.next();
+            Bounds bBounds = b.getBoundsInParent();
+            Bounds rBounds = racer.localToParent(racer.getBoundsInLocal());
+            if (bBounds.intersects(rBounds)) {
+               this.getChildren().remove(b);
+               iterator.remove();
+               racer.grow();
+               for (int i = 0; i < 3; i++) addRandomBall();
+            }
+         }
+
       }
 
+   }
+
+   protected class Ball extends StackPane {
+      public Ball(int x, int y) {
+         Circle circle = new Circle(10);
+         circle.setFill(javafx.scene.paint.Color.RED);
+         this.getChildren().add(circle);
+         this.setTranslateX(x);
+         this.setTranslateY(y);
+      }
    }
 
    protected class SuperMarioRacer extends Pane {
@@ -224,14 +274,14 @@ public class Game2DSTARTER extends Application {
       private double speedY = 0;
       private boolean inUse = false;
 
-      private final int Sprite_W = 200;
-      private final int Sprite_H = 200;
+      private int Sprite_W = 200;
+      private int Sprite_H = 200;
 
       public SuperMarioRacer() {
          // Draw the icon for the racer
          aPicView = new ImageView("file:tiger_sprite.png");
          aPicView.setFitWidth(Sprite_W);
-         aPicView.setFitWidth(Sprite_H);
+         aPicView.setFitHeight(Sprite_H);
          this.getChildren().add(aPicView);
       }
 
@@ -251,7 +301,16 @@ public class Game2DSTARTER extends Application {
          aPicView.setTranslateX(racePosX);
          aPicView.setTranslateY(racePosY);
         
-      } // end update()
+      }
+      
+      public void grow() {
+         Sprite_W += 10;
+         Sprite_H += 10;
+         aPicView.setFitWidth(Sprite_W);
+         aPicView.setFitHeight(Sprite_H);
+      }
+
+      // end update()
 
       public void stopRacer() {
          racePosX += 0;
