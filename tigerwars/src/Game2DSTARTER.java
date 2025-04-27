@@ -1,10 +1,3 @@
-/*
-@ASSESSME.USERID: mj6269
-@ASSESSME.AUTHOR: Mateo Josipovic
-@ASSESSME.DESCRIPTION: 
-@ASSESSME.ANALYZE: YES
- */
-
 
 import java.awt.Color;
 import static java.lang.Math.random;
@@ -181,7 +174,6 @@ public class Game2DSTARTER extends Application {
       public MovableBackground() {
          // Draw the icon for the racer
          aPicView = new ImageView(new Image(getClass().getResourceAsStream("jungle_sprite.png")));
-
          aPicView.setFitWidth(3000);
          aPicView.setFitHeight(3046);
 
@@ -193,7 +185,7 @@ public class Game2DSTARTER extends Application {
       }
 
       private void addRandomBall() {
-         Ball b = new Ball (random.nextInt(BACK_W), random.nextInt(BACK_W));
+         Ball b = new Ball (random.nextInt(BACK_W), random.nextInt(BACK_H));
          balls.add(b);
          this.getChildren().add(b);
       }
@@ -238,6 +230,11 @@ public class Game2DSTARTER extends Application {
          aPicView.setTranslateX(-moveX);
          aPicView.setTranslateY(-moveY);
 
+         for(Ball b : balls){
+            b.setTranslateX(b.startX - moveX);
+            b.setTranslateY(b.startY - moveY);
+         }
+
          Iterator<Ball> iterator = balls.iterator();
          while (iterator.hasNext()) {
             Ball b = iterator.next();
@@ -247,7 +244,7 @@ public class Game2DSTARTER extends Application {
                this.getChildren().remove(b);
                iterator.remove();
                racer.grow();
-               for (int i = 0; i < 3; i++) addRandomBall();
+               for (int i = 0; i < 1; i++) addRandomBall();
             }
          }
 
@@ -256,12 +253,17 @@ public class Game2DSTARTER extends Application {
    }
 
    protected class Ball extends StackPane {
+      private int startX;
+      private int startY;
+
       public Ball(int x, int y) {
+         this.startX = x;
+         this.startY = y;
          Circle circle = new Circle(10);
          circle.setFill(javafx.scene.paint.Color.RED);
          this.getChildren().add(circle);
-         this.setTranslateX(x);
-         this.setTranslateY(y);
+         this.setTranslateX(startX);
+         this.setTranslateY(startY);
       }
    }
 
@@ -279,7 +281,7 @@ public class Game2DSTARTER extends Application {
 
       public SuperMarioRacer() {
          // Draw the icon for the racer
-         aPicView = new ImageView("file:tiger_sprite.png");
+         aPicView = new ImageView(new Image(getClass().getResourceAsStream("tiger_sprite.png")));
          aPicView.setFitWidth(Sprite_W);
          aPicView.setFitHeight(Sprite_H);
          this.getChildren().add(aPicView);
@@ -304,10 +306,12 @@ public class Game2DSTARTER extends Application {
       }
       
       public void grow() {
-         Sprite_W += 10;
-         Sprite_H += 10;
-         aPicView.setFitWidth(Sprite_W);
-         aPicView.setFitHeight(Sprite_H);
+         if(Sprite_W < 400 && Sprite_H < 400){
+            Sprite_W += 10;
+            Sprite_H += 10;
+            aPicView.setFitWidth(Sprite_W);
+            aPicView.setFitHeight(Sprite_H);
+         }
       }
 
       // end update()
