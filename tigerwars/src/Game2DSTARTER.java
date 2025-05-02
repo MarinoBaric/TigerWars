@@ -1,3 +1,4 @@
+
 /*
 @ASSESSME.USERID: eg9789
 @ASSESSME.AUTHOR: Eldin Grebović
@@ -31,6 +32,8 @@ public class Game2DSTARTER extends Application {
    private Scene scene;
    private StackPane root;
 
+   private Pane npcPane = new Pane();
+
    private static String[] args;
 
    private final static String ICON_IMAGE = "tiger_sprite.png"; // file with icon for a racer
@@ -38,6 +41,7 @@ public class Game2DSTARTER extends Application {
    private SuperMarioRacer racer = null; // array of racers
 
    private List<SuperMarioRacer> npcRacerList = new ArrayList<>();
+   
 
    private AnimationTimer timer; // timer to control animation
 
@@ -94,7 +98,7 @@ public class Game2DSTARTER extends Application {
 
       // Add super mario and background on the StackPane
       root.getChildren().addAll(movableBack, racer);
-      npcRacerList.stream().forEach(x->root.getChildren().add(x));
+      npcRacerList.stream().forEach(x->npcPane.getChildren().add(x));
 
 
       // display the window
@@ -130,6 +134,10 @@ public class Game2DSTARTER extends Application {
             for(SuperMarioRacer npc : npcRacerList){
                npc.racePosX += npcSpeedX.get(npc);
                npc.racePosY += npcSpeedY.get(npc);
+
+            
+
+               
 
                double halfW = screenSize.getWidth() / 2;
                double halfH = screenSize.getHeight() / 2;
@@ -323,6 +331,11 @@ public class Game2DSTARTER extends Application {
          aPicView.setTranslateX(-moveX);
          aPicView.setTranslateY(-moveY);
 
+         for (SuperMarioRacer npc : npcRacerList) {
+            npc.setTranslateX(npc.racePosX + moveX);
+            npc.setTranslateY(npc.racePosY + moveY);
+        }
+
          for(Ball b : balls){
             b.setTranslateX(b.startX - moveX);
             b.setTranslateY(b.startY - moveY);
@@ -395,6 +408,8 @@ public class Game2DSTARTER extends Application {
 
          aPicView.setTranslateX(racePosX);
          aPicView.setTranslateY(racePosY);
+
+         
         
       }
       
