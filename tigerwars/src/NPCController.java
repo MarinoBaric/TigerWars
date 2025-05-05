@@ -31,9 +31,25 @@ public class NPCController implements Runnable {
                 rand.nextInt(WORLD_HEIGHT)
             );
 
-            speedX.put(npc, 0);
-            speedY.put(npc, 0);
-            lastDirectionChange.put(npc, (int) System.currentTimeMillis());
+           int direction = rand.nextInt(4);
+           switch (direction) {
+                case 0:
+                    speedX.put(npc, 0);
+                    speedY.put(npc,-8);
+                    break;
+                case 1:
+                    speedX.put(npc, 0);
+                    speedY.put(npc,8);
+                    break;
+                case 2:
+                    speedX.put(npc, -8);
+                    speedY.put(npc,0);
+                    break;
+                case 3:
+                    speedX.put(npc, 8);
+                    speedY.put(npc,0);
+                    break;
+           }
         }
     }
 
@@ -58,11 +74,15 @@ public class NPCController implements Runnable {
         final int viewportY = gameWorld.getViewportY();
 
         for(NPC npc : npcList){
-            double newX = npc.getWorldX();
-            double newY = npc.getWorldY();
+
+            int vx = speedX.getOrDefault(npc, 0);
+            int vy = speedY.getOrDefault(npc, 0);
+
+            double newX = npc.getWorldX() + vx;
+            double newY = npc.getWorldY() + vy;
 
             newX = Math.max(0, Math.min(newX, WORLD_WIDTH - npc.getObjectWidth()));
-            newX = Math.max(0, Math.min(newY, WORLD_HEIGHT - npc.getObjectHeight()));
+            newY = Math.max(0, Math.min(newY, WORLD_HEIGHT - npc.getObjectHeight()));
 
             npc.setWorldPosition(newX, newY);
 
@@ -70,7 +90,9 @@ public class NPCController implements Runnable {
                 npc.updateScreenPosition(viewportX, viewportY);
             });
 
+            if (random.nextInt(100) < 5) {
             checkDirectionChange(npc);
+            }
         }
     }
 

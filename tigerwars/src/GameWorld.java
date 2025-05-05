@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-import javafx.geometry.Bounds;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -100,12 +99,21 @@ public class GameWorld extends Pane {
         List<Collectable> collected = new ArrayList<>();
         Iterator<Collectable> iterator = collectables.iterator();
 
+        double px = playerWorldX;
+        double py = playerWorldY;
+        double pr = player.getObjectWidth() / 2.0;
+
         while (iterator.hasNext()) {
             Collectable collectable = iterator.next();
-            Bounds itemBounds = collectable.getBoundsInParent();
-            Bounds playerBounds = player.getBoundsInParent();
+            
+            double cx = collectable.getStartX() + collectable.getObjectWidth() / 2.0;
+            double cy = collectable.getStartY() + collectable.getObjectHeight() / 2.0;
 
-            if(itemBounds.intersects(playerBounds)){
+            double dist = Math.hypot(px - cx, py - cy);
+            double cr = collectable.getObjectWidth() / 2.0;
+
+
+            if(dist < pr + cr){
                 int multiplier = collectable.getGrowthMultiplier();
                 player.grow(multiplier);
 
@@ -130,7 +138,7 @@ public class GameWorld extends Pane {
 
     public void updateNPCPositions(List<NPC> npcList){
         for(NPC npc : npcList){
-            npc.updatePosition();
+            npc.updateScreenPosition(viewportX, viewportY);
         }
     }
 

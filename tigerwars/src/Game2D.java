@@ -69,7 +69,7 @@ public class Game2D extends Application{
       root.getChildren().add(gameWorld);
       root.getChildren().add(player);
       for(NPC npc : npcList){
-         root.getChildren().add(npc);
+         gameWorld.getChildren().add(npc);
       }
 
       setupKeyHandlers();
@@ -77,7 +77,6 @@ public class Game2D extends Application{
 
       stage.show();
       
-      root.requestFocus();
 
 
    }
@@ -156,6 +155,9 @@ public class Game2D extends Application{
          gameWorld.updateNPCPositions(npcList);
          checkCollisions();
          gameWorld.checkNPCCollisions(npcList);
+         if (npcList.isEmpty()) {
+            youWin();
+         }
       
    }
    
@@ -181,29 +183,20 @@ public class Game2D extends Application{
          double collisionDistance = (player.getObjectWidth() + npc.getObjectWidth()) / 2.5;
 
          if(distance < collisionDistance){
-            handleCollision(npc);
+            if(npc.isBiggerThan(player)){
+               gameOver();
+            } else if(player.isBiggerThan(npc)){
+               int growthMultiplier = npc.getObjectWidth() / 80;
+               if (growthMultiplier < 1) growthMultiplier = 1;
+               player.grow(growthMultiplier);
+         
+               iterator.remove();
+               gameWorld.getChildren().remove(npc);
+         
+               System.out.println("Player ate NPC and grew!");
+            }
          }
       }
-   }
-
-   private void handleCollision(NPC npc){
-      if(npc.isBiggerThan(player)){
-         gameOver();
-      } else if(player.isBiggerThan(npc)){
-         eatNPC(npc);
-      }
-   }
-
-   private void eatNPC(NPC npc){
-      int growthMultiplier = npc.getObjectWidth() / 40;
-      player.grow(growthMultiplier);
-
-      root.getChildren().remove(npc);
-      npcList.remove(npc);
-
-      createNewNPC();
-
-      System.out.println("Player ate NPC and grew!");
    }
 
    private void gameOver(){
@@ -218,6 +211,22 @@ public class Game2D extends Application{
 
          alert.showAndWait().ifPresent(response -> {
             if(response == ButtonType.OK){
+               System.exit(0);
+            }
+         });
+      });
+   }
+
+   private void youWin() {
+      gameOver = true;
+      gameLoop.stop();
+      Platform.runLater(() -> {
+         Alert alert = new Alert(Alert.AlertType.INFORMATION);
+         alert.setTitle("YOU WIN!");
+         alert.setHeaderText("Congratulations!");
+         alert.setContentText("You have eaten all the Tigers you are the King of the Jungle !");
+         alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
                System.exit(0);
             }
          });
