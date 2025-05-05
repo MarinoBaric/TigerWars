@@ -4,18 +4,16 @@
 @ASSESSME.DESCRIPTION: 
 @ASSESSME.ANALYZE: YES
  */
-import static java.lang.Math.random;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-
 import javafx.geometry.Bounds;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import javafx.scene.image.Image;
 
 
 public class GameWorld extends Pane {

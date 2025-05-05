@@ -2,7 +2,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-
 import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
 
@@ -34,7 +33,7 @@ public class NPCController implements Runnable {
 
             speedX.put(npc, 0);
             speedY.put(npc, 0);
-            lastDirectionChange.put(npc, System.currentTimeMillis());
+            lastDirectionChange.put(npc, (int) System.currentTimeMillis());
         }
     }
 

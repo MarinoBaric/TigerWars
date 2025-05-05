@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -24,6 +23,7 @@ import javafx.stage.Stage;
 
 public class Game2D extends Application{
    private static final int GAME_START_DELAY = 1000;
+
    private Stage stage;
    private Scene scene;
    private StackPane root;
@@ -72,9 +72,14 @@ public class Game2D extends Application{
          root.getChildren().add(npc);
       }
 
-      setupKeyHolders();
+      setupKeyHandlers();
+      
 
       stage.show();
+      
+      root.requestFocus();
+
+
    }
 
    private void createNPCs(){
@@ -126,7 +131,7 @@ public class Game2D extends Application{
          }
       });
 
-      scene.setOnKeyPressed(event -> {
+      scene.setOnKeyReleased(event -> {
          if(event.getCode() == KeyCode.W || event.getCode() == KeyCode.UP || event.getCode() == KeyCode.S || event.getCode() == KeyCode.DOWN) {
             player.setSpeedY(0);
          } else if(event.getCode() == KeyCode.A || event.getCode() == KeyCode.LEFT || event.getCode() == KeyCode.D || event.getCode() == KeyCode.RIGHT){
