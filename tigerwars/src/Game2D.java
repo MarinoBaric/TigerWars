@@ -23,7 +23,6 @@ import javafx.stage.Stage;
 
 public class Game2D extends Application{
    private static final int GAME_START_DELAY = 1000;
-
    private Stage stage;
    private Scene scene;
    private StackPane root;
